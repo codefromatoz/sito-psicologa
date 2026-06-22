@@ -1,320 +1,1225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Elena Bianchi — Psicologa psicoterapeuta</title>
-    <meta
-      name="description"
-      content="Sostegno psicologico a Firenze. Uno spazio di ascolto e supporto psicologico, nel rispetto dei tempi di ciascuno."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elena Bianchi — Psicologa, Psicoterapeuta · Firenze</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&family=Mulish:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* ── Design tokens ──────────────────────────────────────────── */
+      :root {
+        --cream: #f4efe6;
+        --cream-mid: #efe8db;
+        --cream-card: #fbf7f0;
+        --cream-hover: #faf6ee;
+        --sage: #586348;
+        --sage-dark: #3f4a36;
+        --sage-light: #dfe4d3;
+        --sage-mid: #8a9778;
+        --sage-muted: #b8c0a6;
+        --terracotta: #c08a5a;
+        --terra-dark: #9a5f30;
+        --terra-deep: #7a4a26;
+        --ink: #2e2a26;
+        --ink-mid: #4a443c;
+        --ink-soft: #6b6258;
+        --ink-faint: #8a8170;
+        --border: #e3dccf;
+        --border-mid: #ddd4c4;
+        --border-warm: #c8bca6;
+      }
 
-    <link rel="stylesheet" href="styles.css" />
+      /* ── Reset ──────────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        font-family: "Mulish", sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font-family: inherit;
+      }
+
+      /* ── Scroll-reveal ──────────────────────────────────────────── */
+      [data-reveal] {
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+        will-change: opacity, transform;
+      }
+      [data-reveal][data-hide] {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* ── Wrapper ────────────────────────────────────────────────── */
+      .site-wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        background: var(--cream);
+      }
+
+      /* ── Noise texture (reusable) ───────────────────────────────── */
+      .noise::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+        opacity: 0.05;
+        pointer-events: none;
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════════════════════════ */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 72px;
+        background: rgba(244, 239, 230, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(214, 205, 184, 0.6);
+      }
+      .nav-brand {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .nav-name {
+        font-family: "Newsreader", serif;
+        font-weight: 400;
+        font-size: 24px;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .nav-title {
+        font-size: 13px;
+        color: var(--ink-faint);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 38px;
+        font-size: 15px;
+        color: var(--ink-mid);
+        font-weight: 500;
+      }
+      .nav-links a {
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+      .nav-links a:not(.nav-cta):hover {
+        color: var(--sage);
+      }
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--terra-dark);
+        font-weight: 700;
+        font-size: 15.5px;
+        cursor: pointer;
+        border-bottom: 2px solid var(--terracotta);
+        padding-bottom: 4px;
+        transition:
+          color 0.25s ease,
+          gap 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .nav-cta:hover {
+        color: var(--terra-deep);
+        border-color: var(--terra-dark);
+        gap: 13px;
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════════════════════ */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 72px;
+        align-items: center;
+        padding: 64px 72px 96px;
+      }
+      .hero-eyebrow {
+        font-size: 15px;
+        color: #7a7263;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hero-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--terracotta);
+      }
+      .hero-heading {
+        font-family: "Newsreader", serif;
+        font-weight: 300;
+        font-size: 62px;
+        line-height: 1.04;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        margin: 24px 0 0;
+      }
+      .hero-heading em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--sage);
+      }
+      .hero-body {
+        font-size: 18px;
+        line-height: 1.75;
+        color: var(--ink-soft);
+        max-width: 460px;
+        margin: 28px 0 0;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--sage);
+        color: var(--cream);
+        padding: 16px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+        border: none;
+      }
+      .btn-primary:hover {
+        background: var(--sage-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(63, 74, 54, 0.3);
+      }
+      .link-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--terra-dark);
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        border-bottom: 1.5px solid transparent;
+        padding-bottom: 2px;
+        transition:
+          gap 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .link-arrow:hover {
+        border-color: var(--terracotta);
+        gap: 12px;
+      }
+      .hero-portrait-wrap {
+        position: relative;
+      }
+      .hero-portrait-bg {
+        position: absolute;
+        inset: 28px -20px -20px 24px;
+        background: var(--sage-light);
+        border-radius: 240px 240px 14px 14px;
+      }
+      .hero-portrait {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        object-fit: cover;
+        border-radius: 240px 240px 14px 14px;
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       QUOTE
+    ════════════════════════════════════════════════════════════ */
+      .quote-section {
+        background: var(--sage);
+        padding: 90px 72px;
+        position: relative;
+        overflow: hidden;
+      }
+      .quote-section .noise::before {
+        opacity: 0.05;
+      }
+      .quote-text {
+        font-family: "Newsreader", serif;
+        font-weight: 300;
+        font-size: 38px;
+        line-height: 1.42;
+        color: #f1ece1;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .quote-text em {
+        font-style: italic;
+        color: var(--sage-light);
+      }
+      .quote-attr {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 30px;
+      }
+      .quote-rule {
+        width: 40px;
+        height: 1px;
+        background: var(--sage-mid);
+      }
+      .quote-author {
+        font-family: "Newsreader", serif;
+        font-size: 17px;
+        color: var(--sage-muted);
+        font-style: italic;
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       SERVICES (PERCORSI)
+    ════════════════════════════════════════════════════════════ */
+      .services-section {
+        padding: 104px 72px;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 56px;
+        align-items: start;
+      }
+      .services-sticky {
+        position: sticky;
+        top: 120px;
+      }
+      .section-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--sage);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .section-eyebrow-rule {
+        width: 30px;
+        height: 1px;
+        background: var(--border-warm);
+      }
+      .section-heading {
+        font-family: "Newsreader", serif;
+        font-weight: 300;
+        font-size: 46px;
+        line-height: 1.08;
+        color: var(--ink);
+        margin: 20px 0 0;
+      }
+      .section-body {
+        font-size: 17px;
+        line-height: 1.75;
+        color: var(--ink-soft);
+        max-width: 330px;
+        margin: 22px 0 0;
+      }
+      .services-list {
+        border-top: 1px solid var(--border);
+      }
+      .service-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        padding: 32px 0;
+        border-bottom: 1px solid var(--border);
+        align-items: start;
+        cursor: pointer;
+        transition:
+          padding-left 0.35s ease,
+          background 0.35s ease;
+      }
+      .service-row:hover {
+        padding-left: 14px;
+        background: var(--cream-hover);
+      }
+      .service-name {
+        font-family: "Newsreader", serif;
+        font-weight: 400;
+        font-size: 27px;
+        line-height: 1.18;
+        color: var(--ink);
+        margin: 0;
+        text-wrap: balance;
+      }
+      .service-desc {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+        margin: 0;
+        max-width: 340px;
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       COME LAVORO
+    ════════════════════════════════════════════════════════════ */
+      .method-section {
+        padding: 104px 72px;
+        background: var(--cream-mid);
+      }
+      .method-intro {
+        margin-bottom: 60px;
+        max-width: 620px;
+      }
+      .method-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        margin-bottom: 72px;
+      }
+      .method-row:last-child {
+        margin-bottom: 0;
+      }
+      .method-img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+      .method-heading {
+        font-family: "Newsreader", serif;
+        font-weight: 400;
+        font-size: 30px;
+        color: var(--ink);
+        margin: 0;
+      }
+      .method-body {
+        font-size: 17px;
+        line-height: 1.75;
+        color: var(--ink-soft);
+        margin: 20px 0 0;
+      }
+      .method-body + .method-body {
+        margin-top: 16px;
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       ARTICOLI (BLOG)
+    ════════════════════════════════════════════════════════════ */
+      .blog-section {
+        padding: 104px 72px;
+      }
+      .blog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 52px;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .blog-heading {
+        font-family: "Newsreader", serif;
+        font-weight: 300;
+        font-size: 46px;
+        color: var(--ink);
+        margin: 20px 0 0;
+      }
+      .blog-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .blog-featured {
+        display: block;
+        cursor: pointer;
+        transition: transform 0.35s ease;
+      }
+      .blog-featured:hover {
+        transform: translateY(-4px);
+      }
+      .blog-featured-img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 14px;
+      }
+      .blog-tag {
+        font-size: 13px;
+        color: var(--terra-dark);
+        font-weight: 600;
+        margin-top: 22px;
+      }
+      .blog-sep {
+        color: #c4b59a;
+      }
+      .blog-featured-title {
+        font-family: "Newsreader", serif;
+        font-weight: 400;
+        font-size: 30px;
+        line-height: 1.18;
+        color: var(--ink);
+        margin: 12px 0 0;
+        text-wrap: balance;
+      }
+      .blog-featured-excerpt {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--ink-faint);
+        margin: 14px 0 0;
+        max-width: 440px;
+      }
+      .blog-list {
+        border-top: 1px solid var(--border);
+      }
+      .blog-list-item {
+        display: block;
+        padding: 28px 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition:
+          padding-left 0.3s ease,
+          background 0.3s ease;
+      }
+      .blog-list-item:hover {
+        padding-left: 14px;
+        background: var(--cream-hover);
+      }
+      .blog-list-title {
+        font-family: "Newsreader", serif;
+        font-weight: 400;
+        font-size: 23px;
+        line-height: 1.25;
+        color: var(--ink);
+        margin: 10px 0 0;
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       CTA BAND
+    ════════════════════════════════════════════════════════════ */
+      .cta-section {
+        padding: 8px 72px 104px;
+      }
+      .cta-card {
+        position: relative;
+        overflow: hidden;
+        background: var(--terracotta);
+        border-radius: 22px;
+        padding: 80px 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+      }
+      .cta-card .noise::before {
+        opacity: 0.06;
+      }
+      .cta-glow {
+        position: absolute;
+        right: -160px;
+        bottom: -200px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.16),
+          transparent 68%
+        );
+        pointer-events: none;
+      }
+      .cta-content {
+        position: relative;
+        max-width: 640px;
+      }
+      .cta-eyebrow {
+        font-family: "Newsreader", serif;
+        font-style: italic;
+        font-size: 21px;
+        color: #f5e7d7;
+      }
+      .cta-heading {
+        font-family: "Newsreader", serif;
+        font-weight: 300;
+        font-size: 46px;
+        line-height: 1.12;
+        color: #fff;
+        margin: 14px 0 0;
+        text-wrap: balance;
+      }
+      .cta-heading em {
+        font-style: italic;
+      }
+      .btn-cta {
+        position: relative;
+        background: var(--cream);
+        color: var(--terra-dark);
+        padding: 18px 34px;
+        border-radius: 8px;
+        font-family: "Mulish", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        white-space: nowrap;
+        flex: none;
+        cursor: pointer;
+        border: none;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .btn-cta:hover {
+        background: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(80, 50, 25, 0.28);
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       CONTATTI
+    ════════════════════════════════════════════════════════════ */
+      .contact-section {
+        background: var(--sage);
+        padding: 100px 72px;
+        position: relative;
+        overflow: hidden;
+      }
+      .contact-section .noise::before {
+        opacity: 0.05;
+      }
+      .contact-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+        align-items: start;
+      }
+      .contact-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--sage-muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .contact-eyebrow-rule {
+        width: 30px;
+        height: 1px;
+        background: var(--sage-mid);
+      }
+      .contact-heading {
+        font-family: "Newsreader", serif;
+        font-weight: 300;
+        font-size: 48px;
+        line-height: 1.06;
+        color: var(--cream);
+        margin: 20px 0 0;
+      }
+      .contact-body {
+        font-size: 17px;
+        line-height: 1.75;
+        color: #d8ddcb;
+        max-width: 430px;
+        margin: 24px 0 0;
+      }
+      .contact-meta {
+        display: flex;
+        gap: 56px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+      .contact-meta-label {
+        font-size: 13px;
+        color: var(--sage-muted);
+      }
+      .contact-meta-value {
+        font-family: "Newsreader", serif;
+        font-size: 21px;
+        color: var(--cream);
+        margin-top: 8px;
+      }
+      .contact-privacy {
+        font-size: 14px;
+        color: #aab39a;
+        margin-top: 36px;
+      }
+      .contact-form {
+        background: var(--cream);
+        border-radius: 16px;
+        padding: 38px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 0 24px 50px rgba(40, 48, 32, 0.28);
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        border: 1px solid var(--border-mid);
+        border-radius: 9px;
+        background: var(--cream-card);
+        margin-top: 9px;
+        padding: 0 14px;
+        font-family: "Mulish", sans-serif;
+        font-size: 15px;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.2s ease;
+      }
+      .form-input {
+        height: 48px;
+      }
+      .form-textarea {
+        height: 120px;
+        padding: 12px 14px;
+        resize: vertical;
+      }
+      .form-input:focus,
+      .form-textarea:focus {
+        border-color: var(--sage);
+      }
+      .btn-submit {
+        background: var(--sage);
+        color: var(--cream);
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        font-family: "Mulish", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        align-self: flex-start;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .btn-submit:hover {
+        background: var(--sage-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(40, 48, 32, 0.3);
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════════════ */
+      .footer {
+        background: var(--sage-dark);
+        padding: 34px 72px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #aab39a;
+        font-size: 13px;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 26px;
+      }
+      .footer-links a {
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+      .footer-links a:hover {
+        color: var(--cream);
+      }
+
+      /* ════════════════════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════════════════════ */
+      @media (max-width: 880px) {
+        .nav {
+          padding: 18px 28px;
+        }
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          padding: 36px 28px 60px;
+        }
+        .hero-heading {
+          font-size: 42px;
+        }
+        .hero-portrait {
+          height: 440px;
+        }
+        .hero-actions {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+        }
+
+        .quote-section {
+          padding: 60px 28px;
+        }
+        .quote-text {
+          font-size: 26px;
+        }
+
+        .services-section {
+          padding: 72px 28px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .services-sticky {
+          position: static;
+        }
+        .service-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .service-desc {
+          max-width: none;
+        }
+
+        .method-section {
+          padding: 72px 28px;
+        }
+        .method-row {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          margin-bottom: 48px;
+        }
+        .method-row.reverse-mobile {
+          direction: ltr;
+        }
+        .method-row.reverse-mobile .method-img {
+          order: -1;
+        }
+
+        .blog-section {
+          padding: 72px 28px;
+        }
+        .blog-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .cta-section {
+          padding: 8px 28px 72px;
+        }
+        .cta-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 30px;
+          padding: 48px 36px;
+        }
+
+        .contact-section {
+          padding: 72px 28px;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .footer {
+          padding: 28px 28px;
+        }
+      }
+    </style>
   </head>
-
   <body>
-    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#home" aria-label="Vai alla home">
-          <span class="brand__name">Elena Bianchi</span>
-          <span class="brand__role">Psicologa psicoterapeuta</span>
-        </a>
-
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav">
-          <span class="sr-only">Apri menu</span>
-          ☰
-        </button>
-
-        <nav id="nav" class="nav" aria-label="Navigazione principale">
+    <div class="site-wrap">
+      <!-- NAV -->
+      <header class="nav">
+        <div class="nav-brand">
+          <div class="nav-name">Elena Bianchi</div>
+          <div class="nav-title">psicologa, psicoterapeuta</div>
+        </div>
+        <nav class="nav-links">
           <a href="#servizi">Servizi</a>
           <a href="#come-lavoro">Come lavoro</a>
-          <a href="#blog">Blog</a>
-          <a class="nav__cta" href="#contatti">Contatti</a>
+          <a href="#blog">Articoli</a>
+          <a href="#contatti" class="nav-cta">
+            <span>Scrivimi</span><span>&rarr;</span>
+          </a>
         </nav>
-      </div>
-    </header>
+      </header>
 
-    <main id="contenuto">
       <!-- HERO -->
-      <section id="home" class="section hero">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <h1>Uno spazio di ascolto e supporto psicologico.</h1>
-            <p class="lead">
-              Nel mio lavoro metto al centro la persona, creando uno spazio
-              accogliente e privo di giudizio, in cui potersi fermare,
-              raccontare e comprendere ciò che si sta vivendo.
-            </p>
-
-            <div class="actions">
-              <a class="btn btn--primary" href="#contatti">Contattami</a>
-              <a class="btn btn--ghost" href="#servizi">Scopri di più</a>
-            </div>
+      <section class="hero">
+        <div>
+          <div data-reveal data-delay="0" class="hero-eyebrow">
+            Studio a Firenze
+            <span class="hero-dot"></span>
+            su appuntamento
           </div>
-
-          <figure class="hero-media">
-            <img
-              src="assets/hero.jpg"
-              alt="Ritratto della dottoressa Elena Bianchi"
-            />
-          </figure>
+          <h1 data-reveal data-delay="90" class="hero-heading">
+            Uno spazio di <em>ascolto</em>, dove rimettere a fuoco ciò che si
+            vive.
+          </h1>
+          <p data-reveal data-delay="180" class="hero-body">
+            Metto al centro la persona: uno spazio accogliente e privo di
+            giudizio in cui fermarsi, raccontare e comprendere, con i propri
+            tempi.
+          </p>
+          <div data-reveal data-delay="260" class="hero-actions">
+            <a href="#contatti" class="btn-primary">Fissa un primo colloquio</a>
+            <a href="#servizi" class="link-arrow">
+              <span>Come posso aiutarti</span><span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+        <div data-reveal data-delay="160" class="hero-portrait-wrap">
+          <div class="hero-portrait-bg"></div>
+          <img
+            src="assets/hero.jpg"
+            alt="Dott.ssa Elena Bianchi"
+            class="hero-portrait"
+          />
         </div>
       </section>
 
       <!-- QUOTE -->
-      <section class="section quote">
-        <div class="container">
-          <blockquote>
-            “Non si progredisce migliorando ciò che è già stato, bensì cercando
-            di realizzare ciò che ancora non esiste”.
-            <footer>— Khalil Gibran</footer>
-          </blockquote>
+      <section class="quote-section noise">
+        <div data-reveal style="position: relative; max-width: 900px">
+          <p class="quote-text">
+            Non si progredisce migliorando ciò che è già stato, bensì
+            <em>cercando di realizzare ciò che ancora non esiste.</em>
+          </p>
+          <div class="quote-attr">
+            <span class="quote-rule"></span>
+            <span class="quote-author">Khalil Gibran</span>
+          </div>
         </div>
       </section>
 
       <!-- SERVIZI -->
-      <section id="servizi" class="section">
-        <div class="container">
-          <header class="section-head">
-            <h2>Servizi</h2>
-            <p class="muted">
-              Percorsi costruiti insieme, nel rispetto dei tempi e delle
-              esigenze individuali.
+      <section id="servizi" class="services-section">
+        <div class="services-grid">
+          <div data-reveal class="services-sticky">
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-rule"></span>
+              Percorsi
+            </div>
+            <h2 class="section-heading">Percorsi costruiti<br />insieme</h2>
+            <p class="section-body">
+              Nel rispetto dei tempi e delle esigenze di ciascuno, ogni percorso
+              prende forma a partire da ciò che porti.
             </p>
-          </header>
-
-          <div class="services">
-            <article class="service">
-              <h3>Sostegno psicologico individuale</h3>
-              <p>
+          </div>
+          <div data-reveal class="services-list">
+            <div class="service-row">
+              <h3 class="service-name">Sostegno psicologico individuale</h3>
+              <p class="service-desc">
                 Uno spazio dedicato a chi attraversa un momento di difficoltà e
                 vuole ritrovare strumenti e chiarezza.
               </p>
-            </article>
-
-            <article class="service">
-              <h3>Colloqui di orientamento</h3>
-              <p>
+            </div>
+            <div class="service-row">
+              <h3 class="service-name">Colloqui di orientamento</h3>
+              <p class="service-desc">
                 Incontri per mettere a fuoco una domanda o un disagio e valutare
                 insieme il percorso più adatto.
               </p>
-            </article>
-
-            <article class="service">
-              <h3>Terapia di coppia / familiare</h3>
-              <p>
+            </div>
+            <div class="service-row">
+              <h3 class="service-name">Terapia di coppia e familiare</h3>
+              <p class="service-desc">
                 Un lavoro sul dialogo, sui bisogni e sulle dinamiche
                 relazionali, in un contesto protetto e guidato.
               </p>
-            </article>
-
-            <article class="service">
-              <h3>Training autogeno</h3>
-              <p>
-                Tecniche di rilassamento che potrai utilizzare in modo autonomo
-                per superare situazioni di stress e migliorare la tua qualità di
-                vita.
+            </div>
+            <div class="service-row">
+              <h3 class="service-name">Training autogeno</h3>
+              <p class="service-desc">
+                Tecniche di rilassamento da utilizzare in autonomia per gestire
+                lo stress e migliorare la qualità della vita.
               </p>
-            </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section divider"></section>
-
       <!-- COME LAVORO -->
-      <section id="come-lavoro" class="section work">
-        <!-- BLOCCO 1 -->
-        <div class="work-block">
-          <div class="work-text">
-            <h2>Come lavoro</h2>
-
-            <p>
+      <section id="come-lavoro" class="method-section">
+        <div data-reveal class="method-intro">
+          <div class="section-eyebrow">
+            <span class="section-eyebrow-rule"></span>
+            Il metodo
+          </div>
+          <h2 class="section-heading">Come lavoro</h2>
+        </div>
+        <div data-reveal class="method-row">
+          <img src="assets/work-1.jpg" alt="" class="method-img" />
+          <div>
+            <h3 class="method-heading">Il primo incontro</h3>
+            <p class="method-body">
               Il percorso inizia con un primo contatto e un incontro
               conoscitivo, in uno spazio riservato e accogliente, in cui dare
               forma alla richiesta.
             </p>
-
-            <p>
+            <p class="method-body">
               Non è necessario avere tutto chiaro fin da subito: il lavoro può
               iniziare anche da una domanda aperta.
             </p>
           </div>
-
-          <div class="work-media">
-            <img src="assets/work-1.jpg" alt="" />
-          </div>
         </div>
-
-        <!-- BLOCCO 2 -->
-        <div class="work-block reverse">
-          <div class="work-text">
-            <p class="eyebrow">Il percorso nel tempo</p>
-
-            <p>
-              Il percorso prosegue nel tempo attraverso incontri regolari,
-              costruiti insieme, con l’obiettivo di comprendere e affrontare ciò
-              che emerge.
+        <div data-reveal class="method-row reverse-mobile">
+          <div>
+            <h3 class="method-heading">Il percorso nel tempo</h3>
+            <p class="method-body">
+              Prosegue attraverso incontri regolari, costruiti insieme, con
+              l'obiettivo di comprendere e affrontare ciò che emerge.
             </p>
-
-            <p>
+            <p class="method-body">
               Ogni intervento viene adattato alla persona, ai suoi tempi e alle
               sue esigenze, senza schemi rigidi.
             </p>
           </div>
+          <img src="assets/work-2.jpg" alt="" class="method-img" />
+        </div>
+      </section>
 
-          <div class="work-media">
-            <img src="assets/work-2.jpg" alt="" />
+      <!-- ARTICOLI -->
+      <section id="blog" class="blog-section">
+        <div data-reveal class="blog-header">
+          <div>
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-rule"></span>
+              Articoli
+            </div>
+            <h2 class="blog-heading">Articoli</h2>
+          </div>
+          <a class="link-arrow">
+            <span>Tutti gli articoli</span><span>&rarr;</span>
+          </a>
+        </div>
+        <div class="blog-grid">
+          <a data-reveal class="blog-featured">
+            <img
+              src="project/assets/work-1.jpg"
+              alt=""
+              class="blog-featured-img"
+            />
+            <div class="blog-tag">
+              Benessere<span class="blog-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span>5
+              min
+            </div>
+            <h3 class="blog-featured-title">
+              Quando chiedere aiuto: i segnali da non ignorare
+            </h3>
+            <p class="blog-featured-excerpt">
+              Non serve "stare malissimo" per iniziare un percorso. Alcune
+              difficoltà meritano ascolto molto prima.
+            </p>
+          </a>
+          <div data-reveal data-delay="120" class="blog-list">
+            <a class="blog-list-item">
+              <div class="blog-tag">
+                Ansia<span class="blog-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span>4
+                min
+              </div>
+              <h3 class="blog-list-title">
+                Ansia e corpo: cosa succede e perché
+              </h3>
+            </a>
+            <a class="blog-list-item">
+              <div class="blog-tag">
+                Relazioni<span class="blog-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span
+                >6 min
+              </div>
+              <h3 class="blog-list-title">
+                Comunicare meglio: tre domande utili
+              </h3>
+            </a>
+            <a class="blog-list-item">
+              <div class="blog-tag">
+                Crescita<span class="blog-sep">&nbsp;&nbsp;·&nbsp;&nbsp;</span>5
+                min
+              </div>
+              <h3 class="blog-list-title">
+                Il valore di darsi tempo, senza fretta
+              </h3>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="section divider"></section>
-
-      <!-- BLOG -->
-      <section id="blog" class="section">
-        <div class="container">
-          <header class="section-head">
-            <h2>Blog</h2>
-            <p class="muted">Brevi articoli psicoeducativi e spunti pratici.</p>
-          </header>
-
-          <div class="posts">
-            <article class="post-card">
-              <p class="post-meta">Benessere • 5 min</p>
-              <h3>
-                <a href="post.html"
-                  >Quando chiedere aiuto: segnali da non ignorare</a
-                >
-              </h3>
-              <p>
-                Non serve “stare malissimo” per iniziare un percorso: alcune
-                difficoltà meritano ascolto prima.
-              </p>
-            </article>
-
-            <article class="post-card">
-              <p class="post-meta">Ansia • 4 min</p>
-              <h3>
-                <a href="post.html">Ansia e corpo: cosa succede e perché</a>
-              </h3>
-              <p>
-                Un modo semplice per capire i segnali fisici dell’ansia e come
-                riportare il sistema in equilibrio.
-              </p>
-            </article>
-
-            <article class="post-card">
-              <p class="post-meta">Relazioni • 6 min</p>
-              <h3>
-                <a href="post.html">Comunicare meglio: tre domande utili</a>
-              </h3>
-              <p>
-                Piccoli prompt per uscire dai loop e tornare a un dialogo più
-                chiaro e meno reattivo.
-              </p>
-            </article>
+      <!-- CTA PRIMO PASSO -->
+      <section class="cta-section">
+        <div data-reveal class="cta-card noise">
+          <div class="cta-glow"></div>
+          <div class="cta-content">
+            <div class="cta-eyebrow">Un passo alla volta</div>
+            <h2 class="cta-heading">
+              Non serve avere tutto chiaro per <em>iniziare</em>.
+            </h2>
           </div>
+          <a href="#contatti" class="btn-cta">Fissa un colloquio</a>
         </div>
       </section>
 
       <!-- CONTATTI -->
-      <section id="contatti" class="section soft">
-        <div class="container contact-grid">
-          <div>
-            <h2>Contatti</h2>
-            <p>
+      <section id="contatti" class="contact-section noise">
+        <div class="contact-grid">
+          <div data-reveal>
+            <div class="contact-eyebrow">
+              <span class="contact-eyebrow-rule"></span>
+              Contatti
+            </div>
+            <h2 class="contact-heading">Parliamone.</h2>
+            <p class="contact-body">
               Per informazioni o per fissare un primo colloquio puoi compilare
-              il modulo di contatto. Rispondo personalmente nel più breve tempo
-              possibile.
+              il modulo. Rispondo personalmente nel più breve tempo possibile.
             </p>
-            <p class="muted">
+            <div class="contact-meta">
+              <div>
+                <div class="contact-meta-label">Studio</div>
+                <div class="contact-meta-value">Firenze</div>
+              </div>
+              <div>
+                <div class="contact-meta-label">Modalità</div>
+                <div class="contact-meta-value">Su appuntamento</div>
+              </div>
+            </div>
+            <p class="contact-privacy">
               I contatti vengono gestiti con attenzione e riservatezza.
             </p>
-
-            <dl class="details">
-              <div>
-                <dt>Studio:</dt>
-                <dd>- Firenze (zona da definire)</dd>
-              </div>
-              <div>
-                <dt>Modalità:</dt>
-                <dd>- Su appuntamento</dd>
-              </div>
-            </dl>
           </div>
-
-          <form class="form" action="#" method="post">
-            <label>
-              Nome e cognome
-              <input type="text" name="name" autocomplete="name" required />
-            </label>
-
-            <label>
-              Email
-              <input type="email" name="email" autocomplete="email" required />
-            </label>
-
-            <label>
-              Messaggio
-              <textarea name="message" rows="5" required></textarea>
-            </label>
-
-            <button class="btn btn--primary" type="submit">Invia</button>
+          <form
+            data-reveal
+            data-delay="120"
+            class="contact-form"
+            onsubmit="return false;"
+          >
+            <div class="form-group">
+              <label class="form-label">Nome e cognome</label>
+              <input type="text" class="form-input" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Messaggio</label>
+              <textarea class="form-textarea"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Invia il messaggio</button>
           </form>
         </div>
       </section>
-    </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <small
-          >© <span id="year"></span> Elena Bianchi — Psicologa
-          psicoterapeuta</small
-        >
-        <small
-          >Website by <a href="https://www.codefromatoz.it">codefromatoz.it</a>
-        </small>
-        <a href="#" class="footer-link">Privacy</a>
-      </div>
-    </footer>
+      <!-- FOOTER -->
+      <footer class="footer">
+        <span>&copy; Elena Bianchi &middot; Psicologa, psicoterapeuta</span>
+        <div class="footer-links">
+          <a>Privacy</a>
+          <a>Firenze</a>
+        </div>
+      </footer>
+    </div>
 
     <script>
-      // menu mobile minimal
-      const btn = document.querySelector(".nav-toggle");
-      const nav = document.querySelector("#nav");
-      btn?.addEventListener("click", () => {
-        const expanded = btn.getAttribute("aria-expanded") === "true";
-        btn.setAttribute("aria-expanded", String(!expanded));
-        nav.classList.toggle("nav--open");
-      });
+      (function () {
+        const els = Array.from(document.querySelectorAll("[data-reveal]"));
 
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+        // Set hidden state from JS so content is never invisible without JS
+        els.forEach(function (el) {
+          el.setAttribute("data-hide", "");
+          const d = el.getAttribute("data-delay");
+          if (d) el.style.transitionDelay = d + "ms";
+        });
 
-    <script>
-      const sections = document.querySelectorAll(".section");
+        function reveal(el) {
+          el.removeAttribute("data-hide");
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+        }
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
+        const viewH = function () {
+          return (
+            window.innerHeight || document.documentElement.clientHeight || 800
+          );
+        };
 
-      sections.forEach((section) => observer.observe(section));
+        function check() {
+          const h = viewH();
+          for (const el of els) {
+            if (!el.hasAttribute("data-hide")) continue;
+            const r = el.getBoundingClientRect();
+            if (r.top < h * 0.9 && r.bottom > 0) reveal(el);
+          }
+        }
+
+        // Initial check after a short delay
+        setTimeout(check, 80);
+
+        // Fallback: reveal everything after 1.4s in case scroll doesn't fire
+        const fallback = setTimeout(function () {
+          els.forEach(reveal);
+        }, 1400);
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            check();
+            // Clear fallback once user scrolls — reveals are working
+            clearTimeout(fallback);
+          },
+          { passive: true },
+        );
+
+        window.addEventListener("resize", check);
+      })();
     </script>
   </body>
 </html>
